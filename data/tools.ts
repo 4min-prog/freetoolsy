@@ -821,7 +821,7 @@ export const tools: Tool[] = [
     name: "Gelir Vergisi Hesaplayıcı",
     category: "calculation",
     description:
-      "2026 ABD federal gelir vergisini güncel IRS dilimlerine göre hesaplar; etkin ve marjinal oranı gösterir.",
+      "ABD federal gelir vergisini güncel IRS dilimlerine göre hesaplar; etkin ve marjinal oranı gösterir.",
     addedAt: "2026-09-26",
   },
   {

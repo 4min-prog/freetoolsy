@@ -724,7 +724,7 @@
     },
     "currency-converter": {
       "name": "Döviz Çevirici",
-      "desc": "Düzenleyebildiğiniz sabit referans kurlarıyla para birimleri arasında anında dönüşüm yapar.",
+      "desc": "Güncel canlı kurlarla para birimleri arasında anında dönüşüm yapar; isterseniz kuru elle düzenleyebilirsiniz.",
       "title": "Döviz Çevirici — Ücretsiz Online Araç",
       "seoTitle": "Ücretsiz Döviz Çevirici | USD, EUR, TL ve Fazlası",
       "pageDesc": "Dolar, Euro, TL ve daha fazlası arasında, düzenlenebilir kurlarla çevrimiçi döviz dönüşümü yapın. Ücretsiz ve tamamen tarayıcıda — paralarınız hiçbir yere gönderilmez.",

@@ -724,7 +724,7 @@
     },
     "currency-converter": {
       "name": "Currency Converter",
-      "desc": "Converts money between currencies instantly using fixed reference rates you can override.",
+      "desc": "Converts money between currencies instantly using live rates you can override.",
       "title": "Currency Converter — Free Online Tool",
       "seoTitle": "Free Currency Converter | Convert USD, EUR, TRY & More",
       "pageDesc": "Convert currency online instantly between USD, EUR, TRY, GBP and more, with editable exchange rates. Free and fully client-side; amounts never leave your browser.",
