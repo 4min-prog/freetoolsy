@@ -1044,11 +1044,11 @@
     },
     "income-tax-calculator": {
       "name": "Gelir Vergisi Hesaplayıcı",
-      "desc": "Marjinal vergi dilimlerine ve standart kesintiye göre ABD federal gelir vergisini tahmin eder.",
-      "title": "Gelir Vergisi Hesaplayıcı - Federal Vergi Tahmini",
-      "seoTitle": "Ücretsiz Gelir Vergisi Hesaplayıcı | Vergi Tahmini",
-      "pageDesc": "2025 marjinal dilimleri ve standart kesintiyle ABD federal gelir verginizi tahmin edin. Vergiye tabi gelir, ödenecek vergi, etkin ve marjinal oranı görün. Ücretsiz.",
-      "intro": "Yıllık gelirinizi girin; tahmini federal verginizi, etkin oranınızı ve içinde bulunduğunuz dilimi okuyun."
+      "desc": "2026 ABD federal gelir vergisini güncel IRS dilimleri, standart kesinti ve beyan durumuna göre tahmin eder.",
+      "title": "Gelir Vergisi Hesaplayıcı 2026 - Federal Vergi Tahmini",
+      "seoTitle": "2026 Gelir Vergisi Hesaplayıcı | Federal Vergi Tahmini",
+      "pageDesc": "2026 ABD federal gelir verginizi güncel IRS dilimleri ve standart kesintiyle tahmin edin. Tek kişi, evli ortak beyan veya aile reisi seçin. Vergiye tabi gelir, ödenecek vergi, etkin ve marjinal oranı görün. Ücretsiz.",
+      "intro": "Gelirinizi ve beyan durumunuzu girin; tahmini 2026 federal verginizi, etkin oranınızı ve diliminizi görün."
     },
     "inflation-calculator": {
       "name": "Enflasyon Hesaplayıcı",
@@ -4561,11 +4561,11 @@
     "income-tax-calculator": [
       {
         "h": "Bu hesaplayıcı neyi tahmin eder?",
-        "p": "Yıllık gelirinize göre ABD federal gelir vergisini 2025 marjinal dilimlerine göre tahmin eder. Vergiye tabi gelir, ödenecek vergi, etkin oran ve gelirinizin düştüğü marjinal dilimi gösterir."
+        "p": "Yıllık gelirinize göre 2026 ABD federal gelir vergisini güncel IRS marjinal dilimleriyle tahmin eder. Tek kişi, evli ortak beyan veya aile reisi seçin; vergiye tabi gelir, ödenecek vergi, etkin oran ve marjinal dilimi görün."
       },
       {
         "h": "Standart kesinti nedir?",
-        "p": "Vergi öncesi brüt gelirden düşülen sabit bir tutardır. Bu araç 2025 yılı tek kişi standardı olan 14.600$'ı uygular; kutunun işaretini kaldırarak yoksayabilirsiniz."
+        "p": "Vergi öncesi brüt gelirden düşülen sabit bir tutardır. 2026 IRS standart kesintisi tek kişi için 16.100$, evli ortak beyan için 32.200$ ve aile reisi için 24.150$'dır. Kutunun işaretini kaldırarak kesintisiz tahmin yapabilirsiniz."
       },
       {
         "h": "Marjinal ve etkin oran arasındaki fark nedir?",
@@ -7376,17 +7376,21 @@
       "copy": "Kopyala",
       "copied": "Kopyalandı!",
       "clear": "Temizle",
-      "incomeLabel": "Yıllık brüt gelir (₺)",
-      "standardDeduction": "2025 standart kesintisini uygula (14.600$)",
+      "incomeLabel": "Yıllık brüt gelir ($)",
+      "filingStatus": "Beyan durumu",
+      "statusSingle": "Tek kişi",
+      "statusJoint": "Evli, birlikte beyan",
+      "statusHead": "Aile reisi",
+      "standardDeduction": "2026 standart kesintisini uygula ({amount})",
       "taxableIncome": "Vergiye tabi gelir",
       "federalTax": "Tahmini federal vergi",
       "effectiveRate": "Etkin oran",
       "marginalRate": "Marjinal oran",
-      "bracketTableTitle": "2025 vergi dilimleri (tek kişi)",
+      "bracketTableTitle": "2026 vergi dilimleri ({status})",
       "rateCol": "Oran",
       "incomeRangeCol": "Gelir aralığı",
       "invalid": "Tahmin için geçerli bir yıllık gelir girin.",
-      "tip": "Tahmin 2025 tek kişi dilimlerini ve standart kesintiyi kullanır. Eyalet vergisi, FICA ve krediler dahil değildir."
+      "tip": "Tahmin 2026 IRS dilimlerini ve standart kesintiyi kullanır. Eyalet vergisi, FICA ve krediler dahil değildir. Rakamlar IRS Rev. Proc. 2025-32 kaynaklıdır."
     },
     "inflationCalculator": {
       "copy": "Kopyala",

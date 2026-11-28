@@ -1044,11 +1044,11 @@
     },
     "income-tax-calculator": {
       "name": "Income Tax Calculator",
-      "desc": "Estimate US federal income tax using marginal tax brackets and the standard deduction.",
-      "title": "Income Tax Calculator - Federal Tax Estimator Online",
-      "seoTitle": "Free Income Tax Calculator | Estimate Federal Tax",
-      "pageDesc": "Estimate your US federal income tax with the 2025 marginal brackets and standard deduction. See taxable income, taxes owed, effective and marginal rate. Free.",
-      "intro": "Enter your annual income and read your estimated federal tax, effective rate and the bracket you fall into."
+      "desc": "Estimate 2026 US federal income tax with current IRS brackets, standard deduction and filing status.",
+      "title": "Income Tax Calculator 2026 - Federal Tax Estimator Online",
+      "seoTitle": "2026 Income Tax Calculator | Federal Tax Estimator",
+      "pageDesc": "Estimate your 2026 US federal income tax with current IRS brackets and standard deduction. Choose single, married filing jointly or head of household. See taxable income, tax owed, effective and marginal rate. Free.",
+      "intro": "Enter your income and filing status to see your estimated 2026 federal tax, effective rate and bracket."
     },
     "inflation-calculator": {
       "name": "Inflation Calculator",
@@ -4561,11 +4561,11 @@
     "income-tax-calculator": [
       {
         "h": "What does this calculator estimate?",
-        "p": "It estimates the US federal income tax on your annual income using the 2025 marginal brackets. It shows taxable income, the tax owed, the effective rate and the marginal bracket your income falls into."
+        "p": "It estimates 2026 US federal income tax on your annual income using the current IRS marginal brackets. Choose single, married filing jointly or head of household, then read your taxable income, tax owed, effective rate and marginal bracket."
       },
       {
         "h": "What is the standard deduction?",
-        "p": "It is a fixed amount subtracted from gross income before tax. This tool applies the 2025 single-filer standard deduction of $14,600; uncheck the box to ignore it."
+        "p": "It is a fixed amount subtracted from gross income before tax. For 2026 the IRS standard deduction is $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household. Uncheck the box to estimate tax without it."
       },
       {
         "h": "Marginal vs. effective rate — what's the difference?",
@@ -7377,16 +7377,20 @@
       "copied": "Copied!",
       "clear": "Clear",
       "incomeLabel": "Annual gross income ($)",
-      "standardDeduction": "Apply the 2025 standard deduction ($14,600)",
+      "filingStatus": "Filing status",
+      "statusSingle": "Single",
+      "statusJoint": "Married filing jointly",
+      "statusHead": "Head of household",
+      "standardDeduction": "Apply the 2026 standard deduction ({amount})",
       "taxableIncome": "Taxable income",
       "federalTax": "Estimated federal tax",
       "effectiveRate": "Effective rate",
       "marginalRate": "Marginal rate",
-      "bracketTableTitle": "2025 tax brackets (single)",
+      "bracketTableTitle": "2026 tax brackets ({status})",
       "rateCol": "Rate",
       "incomeRangeCol": "Income range",
       "invalid": "Enter a valid annual income to see the estimate.",
-      "tip": "Estimate uses 2025 single-filer brackets and the standard deduction. State tax, FICA and credits are not included."
+      "tip": "Estimate uses 2026 IRS brackets and the standard deduction. State tax, FICA and credits are not included. Figures follow IRS Rev. Proc. 2025-32."
     },
     "inflationCalculator": {
       "copy": "Copy",
