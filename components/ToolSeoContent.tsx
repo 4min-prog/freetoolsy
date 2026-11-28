@@ -1,6 +1,7 @@
-import { getMessages, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { getTool } from "@/data/tools";
 import { isFaqBlock, type ToolContentBlock } from "@/lib/faq";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 
 function normalizeHeading(heading: string) {
   return heading
@@ -12,10 +13,18 @@ function normalizeHeading(heading: string) {
 
 export default async function ToolSeoContent({ slug }: { slug: string }) {
   const messages = await getMessages();
+  const locale = await getLocale();
   const toolContents = messages.ToolContent as unknown as
     | Record<string, ToolContentBlock[]>
     | undefined;
-  const blocks = (toolContents?.[slug] ?? []).filter((block) => !isFaqBlock(block));
+  const blocks = (toolContents?.[slug] ?? [])
+    .filter((block) => !isFaqBlock(block))
+    .map((block) => ({
+      ...block,
+      h: block.h ? applyFiscalTokens(block.h, locale) : block.h,
+      p: block.p ? applyFiscalTokens(block.p, locale) : block.p,
+      list: block.list?.map((item) => applyFiscalTokens(item, locale)),
+    }));
   const tool = getTool(slug);
   const shouldAddSeoSections =
     tool?.category === "text" || tool?.category === "developer";
@@ -67,8 +76,8 @@ export default async function ToolSeoContent({ slug }: { slug: string }) {
           <h3 className="mt-6 text-base font-semibold text-text">
             {tSeo("howToTitle", { name: tTool("name") })}
           </h3>
-          <p className="mt-3">{tTool("intro")}</p>
-          <p className="mt-3">{tSeo("howToStep")}</p>
+          <p className="mt-3">{applyFiscalTokens(tTool("intro"), locale)}</p>
+          <p className="mt-3">{applyFiscalTokens(tSeo("howToStep"), locale)}</p>
         </div>
       )}
       {shouldAddSeoSections && !hasWhyUse && tTool && tSeo && (
@@ -77,9 +86,9 @@ export default async function ToolSeoContent({ slug }: { slug: string }) {
             {tSeo("whyUseTitle", { name: tTool("name") })}
           </h3>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>{tTool("desc")}</li>
-            <li>{tSeo("whyUseWorkflow", { name: tTool("name") })}</li>
-            <li>{tSeo("whyUseNoSignup")}</li>
+            <li>{applyFiscalTokens(tTool("desc"), locale)}</li>
+            <li>{applyFiscalTokens(tSeo("whyUseWorkflow", { name: tTool("name") }), locale)}</li>
+            <li>{applyFiscalTokens(tSeo("whyUseNoSignup"), locale)}</li>
           </ul>
         </div>
       )}

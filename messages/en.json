@@ -92,7 +92,7 @@
       "linkly": "LinklyHub",
     "tools": "Tools",
     "viewAll": "View all",
-    "rights": "© 2026 FreetoolsY."
+    "rights": "© {year} FreetoolsY."
   },
   "PartnerBar": {
     "texts": [
@@ -1044,18 +1044,18 @@
     },
     "income-tax-calculator": {
       "name": "Income Tax Calculator",
-      "desc": "Estimate 2026 US federal income tax with current IRS brackets, standard deduction and filing status.",
-      "title": "Income Tax Calculator 2026 - Federal Tax Estimator Online",
-      "seoTitle": "2026 Income Tax Calculator | Federal Tax Estimator",
-      "pageDesc": "Estimate your 2026 US federal income tax with current IRS brackets and standard deduction. Choose single, married filing jointly or head of household. See taxable income, tax owed, effective and marginal rate. Free.",
-      "intro": "Enter your income and filing status to see your estimated 2026 federal tax, effective rate and bracket."
+      "desc": "Estimate [[usYear]] US federal income tax with current IRS brackets, standard deduction and filing status.",
+      "title": "Income Tax Calculator [[usYear]] - Federal Tax Estimator Online",
+      "seoTitle": "[[usYear]] Income Tax Calculator | Federal Tax Estimator",
+      "pageDesc": "Estimate your [[usYear]] US federal income tax with current IRS brackets and standard deduction. Choose single, married filing jointly or head of household. See taxable income, tax owed, effective and marginal rate. Free.",
+      "intro": "Enter your income and filing status to see your estimated [[usYear]] federal tax, effective rate and bracket."
     },
     "inflation-calculator": {
       "name": "Inflation Calculator",
       "desc": "See how much a dollar amount was worth in any year using US CPI data.",
       "title": "Inflation Calculator - US CPI Inflation Rate Calculator",
       "seoTitle": "Free Inflation Calculator | Value of Money Over Time",
-      "pageDesc": "Convert an amount between any two years from 1970 to today using the U.S. CPI. See how purchasing power changes over time. Free and private.",
+      "pageDesc": "Convert an amount between any two years using current U.S. CPI annual averages. See how purchasing power changes over time. Free and private.",
       "intro": "Enter an amount and two years, and the tool shows the equivalent value adjusted for inflation."
     },
     "typing-speed-test": {
@@ -1814,7 +1814,7 @@
     "vat-calculator": [
       {
         "h": "What is a VAT Calculator?",
-        "p": "A VAT Calculator computes the value-added tax on an amount and the total price including tax. Enter the product or service price, choose a rate, and see the result. Supported rates are 1%, 8%, 10%, 18% and 20%, and you can mark whether your amount already includes tax."
+        "p": "A VAT Calculator computes the value-added tax on an amount and the total price including tax. Enter the product or service price, choose a rate, and see the result. Supported rates are [[vatRates]], and you can mark whether your amount already includes tax."
       },
       {
         "h": "VAT inclusive vs exclusive",
@@ -1823,9 +1823,9 @@
       {
         "h": "Which rates are used?",
         "list": [
-          "1%: reduced-rate products such as basic foods and bread.",
-          "8% and 10%: intermediate rates for many services, books and food.",
-          "18% and 20%: standard rates for most goods and services."
+          "Reduced rate: products such as basic foods and bread.",
+          "Intermediate rates: many services, books and food.",
+          "Standard rates: most goods and services."
         ]
       },
       {
@@ -3532,26 +3532,26 @@
     "currency-converter": [
       {
         "h": "What is a Currency Converter?",
-        "p": "A Currency Converter converts an amount from one currency to another using reference rates you can adjust. It is useful for travel budgets, online shopping in foreign stores, freelance invoices and checking prices when an amount is quoted in another money."
+        "p": "A Currency Converter converts an amount from one currency to another using current exchange rates. It is useful for travel budgets, online shopping in foreign stores, freelance invoices and checking prices when an amount is quoted in another currency."
       },
       {
         "h": "Where do the rates come from?",
-        "p": "The tool ships with fixed reference rates that you can override manually with the latest rate you know. Because markets change every second, double-check your figures against the spot rate when the exact amount matters."
+        "p": "Live rates are fetched from the open.er-api.com exchange rate API and cached for one hour. You can always override the rate manually with a fresher quote you trust. Because markets move constantly, double-check against your bank's spot rate when the exact amount matters."
       },
       {
         "h": "How to convert an amount",
         "list": [
           "Choose the source and target currencies.",
-          "Enter the amount or adjust the reference rate if yours differs.",
+          "Enter the amount or edit the rate field if you have a more current quote.",
           "Read the converted result and the reverse rate in one glance."
         ]
       },
       {
         "h": "FAQ",
         "list": [
-          "Can I update the rate? Yes — edit the base rate field before converting.",
-          "Do I need an internet connection? No, everything runs in your browser.",
-          "Is the exchange rate live? The initial values are reference rates; update them for the current market value."
+          "Can I update the rate? Yes — edit the rate field before converting.",
+          "Do I need an internet connection? Live rates need a connection; if the API is unreachable, enter the rate manually.",
+          "How fresh are the rates? The API refreshes hourly. The page shows the exact update time when live data is available."
         ]
       }
     ],
@@ -4561,11 +4561,11 @@
     "income-tax-calculator": [
       {
         "h": "What does this calculator estimate?",
-        "p": "It estimates 2026 US federal income tax on your annual income using the current IRS marginal brackets. Choose single, married filing jointly or head of household, then read your taxable income, tax owed, effective rate and marginal bracket."
+        "p": "It estimates [[usYear]] US federal income tax on your annual income using the current IRS marginal brackets. Choose single, married filing jointly or head of household, then read your taxable income, tax owed, effective rate and marginal bracket."
       },
       {
         "h": "What is the standard deduction?",
-        "p": "It is a fixed amount subtracted from gross income before tax. For 2026 the IRS standard deduction is $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household. Uncheck the box to estimate tax without it."
+        "p": "It is a fixed amount subtracted from gross income before tax. For [[usYear]] the IRS standard deduction is [[singleDeduction]] for single filers, [[jointDeduction]] for married couples filing jointly and [[headDeduction]] for heads of household. Uncheck the box to estimate tax without it."
       },
       {
         "h": "Marginal vs. effective rate — what's the difference?",
@@ -4587,10 +4587,10 @@
       },
       {
         "h": "Which data is used?",
-        "p": "US CPI-U annual averages from 1970 to today. Because it relies on actual price history, results stay faithful to published inflation figures."
+        "p": "US CPI-U annual averages from the Bureau of Labor Statistics, refreshed regularly through the latest published year. Because it relies on actual price history, results stay faithful to published inflation figures."
       },
       {
-        "h": "Why is my 2025 result different from the nominal number?",
+        "h": "Why is my result different from the nominal number?",
         "p": "Inflation means prices rise over time, so an amount from the past buys less today, and a future amount needs more money to match past purchasing power. The tool only changes the value; it says nothing about interest earned."
       },
       {
@@ -4941,7 +4941,7 @@
     "email-validator": [
       {
         "h": "What does this validator check?",
-        "p": "It checks the format (name@domain.tld), that the top-level domain is a real and common one, and whether the local part looks role-based such as info@ or admin@."
+        "p": "It checks the format (name@domain.tld), that the top-level domain is syntactically valid, and whether the local part looks role-based such as info@ or admin@. It does not maintain a list of registered domains."
       },
       {
         "h": "Can it prove an email exists?",
@@ -5535,7 +5535,7 @@
       "title": "Privacy Policy",
       "desc": "FreetoolsY privacy policy: which data is collected, cookies, third-party ads and your rights.",
       "h1": "Privacy Policy",
-      "updated": "Last updated: September 22, 2026",
+      "updated": "Last updated: {date}",
       "sections": [
         {
           "h": "1. General Information",
@@ -6774,14 +6774,14 @@
       "amountPlaceholder": "Enter an amount",
       "fromLabel": "From",
       "toLabel": "To",
-      "rateLabel": "Rate (1 USD)",
+      "rateLabel": "Rate ({from} → {to})",
       "swap": "Swap",
       "result": "{from} equals",
       "reverse": "{to}",
       "emptyState": "Enter an amount to see the converted value.",
-      "note": "Live rates from open.er-api.com, updated daily. You can still enter a custom rate.",
+      "note": "Live rates from open.er-api.com, refreshed hourly. You can still enter a custom rate.",
       "liveStatus": "Live rates · last updated {time}",
-      "fallbackStatus": "Live rates unavailable — using reference rates."
+      "fallbackStatus": "Live rates unavailable — enter the rate manually to convert."
     },
     "compoundInterest": {
       "finalAmount": "Final balance",
@@ -6813,7 +6813,7 @@
     "salaryCalculator": {
       "grossLabel": "Gross salary",
       "grossPlaceholder": "e.g. 75000",
-      "note": "Estimates net salary using the 2026 Turkish rates: 14% SSI, 1% unemployment insurance and progressive income tax brackets. Your accountant may apply slight variations.",
+      "note": "Estimates net salary using the {year} Turkish rates: 14% SSI, 1% unemployment insurance and progressive income tax brackets. Your accountant may apply slight variations.",
       "emptyState": "Enter your gross salary to see the net amount.",
       "netMonthly": "Net monthly",
       "monthlyTax": "Monthly income tax",
@@ -7381,16 +7381,16 @@
       "statusSingle": "Single",
       "statusJoint": "Married filing jointly",
       "statusHead": "Head of household",
-      "standardDeduction": "Apply the 2026 standard deduction ({amount})",
+      "standardDeduction": "Apply the {year} standard deduction ({amount})",
       "taxableIncome": "Taxable income",
       "federalTax": "Estimated federal tax",
       "effectiveRate": "Effective rate",
       "marginalRate": "Marginal rate",
-      "bracketTableTitle": "2026 tax brackets ({status})",
+      "bracketTableTitle": "{year} tax brackets ({status})",
       "rateCol": "Rate",
       "incomeRangeCol": "Income range",
       "invalid": "Enter a valid annual income to see the estimate.",
-      "tip": "Estimate uses 2026 IRS brackets and the standard deduction. State tax, FICA and credits are not included. Figures follow IRS Rev. Proc. 2025-32."
+      "tip": "Estimate uses {year} IRS brackets and the standard deduction. State tax, FICA and credits are not included. Figures follow the IRS annual inflation adjustments."
     },
     "inflationCalculator": {
       "copy": "Copy",
@@ -7402,7 +7402,9 @@
       "adjustedValue": "Equivalent value",
       "cpiChange": "CPI change",
       "invalid": "Enter a valid amount and pick two years from the table.",
-      "tip": "Values use the US CPI-U annual averages from 1970 to today. The result shows the same purchasing power in the end year."
+      "liveData": "live CPI data",
+      "cachedData": "cached CPI data",
+      "tip": "Values use US CPI-U annual averages through {year} ({source}). The result shows the same purchasing power in the end year."
     },
     "typingSpeedTest": {
       "en": "EN",

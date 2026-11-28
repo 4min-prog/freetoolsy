@@ -505,7 +505,7 @@ const GUIDE_LIST: Guide[] = [
           {
             h2: "How are exchange rates read?",
             paragraphs: [
-              "A quote like 1 USD = 27.5 TRY tells you how much one dollar costs in liras. To convert in that direction you multiply, and the tool does it automatically whichever way you enter the pair. Knowing the direction prevents the most common mistake: multiplying when you should divide.",
+              "A quote like 1 USD = 40 TRY tells you how much one dollar costs in liras. The number is only an example — the live rate changes constantly. To convert in that direction you multiply, and the tool does it automatically whichever way you enter the pair. Knowing the direction prevents the most common mistake: multiplying when you should divide.",
             ],
           },
           {
@@ -536,7 +536,7 @@ const GUIDE_LIST: Guide[] = [
           {
             h2: "Döviz kurları nasıl okunur?",
             paragraphs: [
-              "1 USD = 27,5 TRY gibi bir fiyat, bir doların kaç liraya karşılık geldiğini söyler. O yönde çevirirken çarparsınız; araç, çifti hangi yönde girerseniz girin bunu otomatik yapar. Yönü bilmek en yaygın hatayı — bölmeniz gereken yerde çarpmayı — engeller.",
+              "1 USD = 40 TRY gibi bir fiyat, bir doların kaç liraya karşılık geldiğini söyler. Bu sayı yalnızca örnektir; canlı kur sürekli değişir. O yönde çevirirken çarparsınız; araç, çifti hangi yönde girerseniz girin bunu otomatik yapar. Yönü bilmek en yaygın hatayı — bölmeniz gereken yerde çarpmayı — engeller.",
             ],
           },
           {

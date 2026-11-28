@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-
-const RATES = [1, 8, 10, 18, 20];
+import { TR_VAT_RATES } from "@/data/fiscal";
 
 function parseNumber(value: string): number {
   const normalized = value.trim().replace(",", ".");
@@ -15,8 +14,26 @@ export default function VatCalculator() {
   const [amount, setAmount] = useState("");
   const [rate, setRate] = useState<number>(20);
   const [mode, setMode] = useState<"haric" | "dahil">("haric");
+  const [rates, setRates] = useState<number[]>(TR_VAT_RATES);
   const t = useTranslations("comp.vatCalculator");
   const locale = useLocale();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/fiscal")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.trVatRates) && data.trVatRates.length) {
+          setRates(data.trVatRates);
+        }
+      })
+      .catch(() => {
+        // Keep the bundled configuration as fallback.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const formatter = useMemo(
     () =>
@@ -73,7 +90,7 @@ export default function VatCalculator() {
       <fieldset className="mt-5">
         <legend className="text-sm font-medium text-text">{t("rate")}</legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
-          {RATES.map((option) => (
+          {rates.map((option) => (
             <button
               key={option}
               type="button"

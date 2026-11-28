@@ -12,41 +12,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.freetoolsy.com",
 ]);
 
-const FALLBACK_RATES: Record<string, number> = {
-  USD: 1,
-  EUR: 0.88,
-  TRY: 48.9,
-  GBP: 0.76,
-  JPY: 158.7,
-  CNY: 6.72,
-  AUD: 1.43,
-  CAD: 1.41,
-  CHF: 0.83,
-  RUB: 84.5,
-  AED: 3.67,
-  SAR: 3.75,
-  KWD: 0.31,
-  QAR: 3.64,
-  IRR: 42100,
-  KRW: 1390,
-  SGD: 1.3,
-  NOK: 10.6,
-  SEK: 10.3,
-  DKK: 6.55,
-  PLN: 3.9,
-  CZK: 22.5,
-  HUF: 355,
-  RON: 4.35,
-  ILS: 3.55,
-  ZAR: 13.8,
-  BRL: 4.95,
-  MXN: 17.4,
-  INR: 83.1,
-  PKR: 278,
-  NZD: 1.55,
-};
-
-let cached: { rates: Record<string, number>; updatedAt: number | null; live: boolean } | null = null;
+let cached: { rates: Record<string, number>; updatedAt: number | null } | null = null;
 let cachedAt = 0;
 
 type Bucket = { count: number; resetAt: number };
@@ -148,8 +114,7 @@ export async function GET(request: Request) {
         base: "USD",
         rates: cached.rates,
         updatedAt: cached.updatedAt,
-        live: cached.live,
-        ...(cached.live ? {} : { error: "upstream unavailable, serving fallback rates" }),
+        live: true,
       },
       { headers: rateHeaders }
     );
@@ -190,7 +155,6 @@ export async function GET(request: Request) {
         typeof data.time_last_update_unix === "number"
           ? data.time_last_update_unix
           : null,
-      live: true,
     };
     cachedAt = Date.now();
 
@@ -205,18 +169,15 @@ export async function GET(request: Request) {
     );
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
-    console.error(`[rates] upstream fetch failed, serving fallback: ${reason}`);
-
-    cached = { rates: FALLBACK_RATES, updatedAt: null, live: false };
-    cachedAt = Date.now();
+    console.error(`[rates] upstream fetch failed: ${reason}`);
 
     return json(
       {
         base: "USD",
-        rates: FALLBACK_RATES,
+        rates: null,
         updatedAt: null,
         live: false,
-        error: "upstream unavailable, serving fallback rates",
+        error: "upstream unavailable; enter the rate manually",
       },
       { headers: rateHeaders }
     );

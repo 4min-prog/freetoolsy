@@ -1,27 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-
-const SGK_EMPLOYEE = 0.14;
-const UNEMPLOYMENT = 0.01;
-const STAMP_TAX = 0.00759;
-const KID_ALLOWANCE = 0;
+import { TR_PAYROLL } from "@/data/fiscal";
 
 type Bracket = { min: number; max: number; rate: number };
+type PayrollData = typeof TR_PAYROLL;
 
-const BRACKETS_2026: Bracket[] = [
-  { min: 0, max: 158000, rate: 0.15 },
-  { min: 158000, max: 330000, rate: 0.20 },
-  { min: 330000, max: 1200000, rate: 0.27 },
-  { min: 1200000, max: 4300000, rate: 0.35 },
-  { min: 4300000, max: Number.MAX_SAFE_INTEGER, rate: 0.40 },
-];
-
-function computeTax(grossYearly: number): number {
+function computeTax(grossYearly: number, brackets: Bracket[]): number {
   let tax = 0;
   let taxed = 0;
-  for (const bracket of BRACKETS_2026) {
+  for (const bracket of brackets) {
     const top = Math.min(grossYearly, bracket.max);
     if (top <= taxed) break;
     tax += (top - taxed) * bracket.rate;
@@ -37,8 +26,24 @@ function cleanNumber(value: string): number {
 
 export default function SalaryCalculator() {
   const [gross, setGross] = useState("");
+  const [payroll, setPayroll] = useState<PayrollData>(TR_PAYROLL);
   const t = useTranslations("comp.salaryCalculator");
   const locale = useLocale();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/fiscal")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (active && data?.trPayroll?.brackets) setPayroll(data.trPayroll);
+      })
+      .catch(() => {
+        // Keep the bundled configuration as fallback.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const currency = useMemo(
     () =>
@@ -62,11 +67,12 @@ export default function SalaryCalculator() {
     const grossMonthly = cleanNumber(gross);
     if (!Number.isFinite(grossMonthly) || grossMonthly <= 0) return null;
 
-    const sggk = grossMonthly * SGK_EMPLOYEE;
-    const unemployment = grossMonthly * UNEMPLOYMENT;
-    const taxableMonthly = grossMonthly - sggk - unemployment - KID_ALLOWANCE;
-    const tax = computeTax(Math.max(taxableMonthly * 12, 0)) / 12;
-    const stamp = grossMonthly * STAMP_TAX;
+    const { sgkEmployee, unemployment: unemploymentRate, stampTax, kidAllowance } = payroll.rates;
+    const sggk = grossMonthly * sgkEmployee;
+    const unemployment = grossMonthly * unemploymentRate;
+    const taxableMonthly = grossMonthly - sggk - unemployment - kidAllowance;
+    const tax = computeTax(Math.max(taxableMonthly * 12, 0), payroll.brackets) / 12;
+    const stamp = grossMonthly * stampTax;
     const netMonthly = grossMonthly - sggk - unemployment - tax - stamp;
     return {
       grossMonthly,
@@ -77,7 +83,7 @@ export default function SalaryCalculator() {
       netMonthly,
       netYearly: netMonthly * 12,
     };
-  }, [gross]);
+  }, [gross, payroll]);
 
   const tiles = [
     { key: "netMonthly", label: t("netMonthly"), value: result ? currency.format(result.netMonthly) : "-" },
@@ -103,7 +109,9 @@ export default function SalaryCalculator() {
         />
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-muted">{t("note")}</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted">
+        {t("note", { year: payroll.year })}
+      </p>
 
       {result ? (
         <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">

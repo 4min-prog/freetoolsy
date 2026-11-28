@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { PRIVACY_UPDATED_AT } from "@/data/site";
 
 interface PrivacySection {
   h?: string;
@@ -59,6 +60,10 @@ export default async function GizlilikPolitikasiPage({
   const tTool = await getTranslations("ToolPage");
   const tInfo = await getTranslations("Info");
   const sections = tPrivacy.raw("sections") as PrivacySection[];
+  const formattedUpdatedAt = new Intl.DateTimeFormat(
+    params.locale === "tr" ? "tr-TR" : "en-US",
+    { dateStyle: "long", timeZone: "UTC" }
+  ).format(new Date(`${PRIVACY_UPDATED_AT}T00:00:00Z`));
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
@@ -79,7 +84,7 @@ export default async function GizlilikPolitikasiPage({
         {tPrivacy("h1")}
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        {tPrivacy("updated")}
+        {tPrivacy("updated", { date: formattedUpdatedAt })}
       </p>
 
       <section className="mt-8 space-y-8 text-sm leading-relaxed text-muted sm:text-base">

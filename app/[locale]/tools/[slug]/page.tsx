@@ -15,6 +15,7 @@ import {
 } from "@/lib/paths";
 import { pickToolMessages } from "@/lib/clientMessages";
 import { clampDescription } from "@/lib/seo";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 import { POPULAR_SLUGS } from "@/data/popular";
 import { DYNAMIC_TOOL_SLUGS } from "@/data/dynamicTools";
 import ToolLoader from "@/components/tools/ToolLoader";
@@ -50,14 +51,16 @@ export async function generateMetadata({
   setRequestLocale(locale);
   const t = await getTranslations(`ToolMeta.${tool.slug}`);
   const canonical = toolUrl(locale, tool.slug);
-  const pageDesc = clampDescription(t("pageDesc"));
+  const render = (value: string) => applyFiscalTokens(value, locale);
+  const pageDesc = clampDescription(render(t("pageDesc")));
+  const name = render(t("name"));
   const shareTitle = t.has("seoTitle")
-    ? t("seoTitle")
-    : `${t("name")} — ${locale === "en" ? "100% Free Online Tool" : "%100 Ücretsiz Araç"}`;
+    ? render(t("seoTitle"))
+    : `${name} — ${locale === "en" ? "100% Free Online Tool" : "%100 Ücretsiz Araç"}`;
   return {
     title: t.has("seoTitle")
-      ? { absolute: t("seoTitle") }
-      : `${t("name")} — ${locale === "en" ? "100% Free Online Tool" : "%100 Ücretsiz Araç"}`,
+      ? { absolute: shareTitle }
+      : `${name} — ${locale === "en" ? "100% Free Online Tool" : "%100 Ücretsiz Araç"}`,
     description: pageDesc,
     alternates: {
       canonical,
@@ -78,7 +81,7 @@ export async function generateMetadata({
           url: `${siteUrl}/og/${tool.slug}?locale=${locale}`,
           width: 1200,
           height: 630,
-          alt: t("pageDesc"),
+          alt: pageDesc,
         },
       ],
     },
@@ -359,7 +362,7 @@ export default async function ToolPage({
               </span>
             </div>
             <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted sm:text-base">
-              {t("pageDesc")}
+              {applyFiscalTokens(t("pageDesc"), locale)}
             </p>
           </div>
 
@@ -439,7 +442,7 @@ export default async function ToolPage({
               </span>
             </div>
             <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted sm:text-base">
-              {t("pageDesc")}
+              {applyFiscalTokens(t("pageDesc"), locale)}
             </p>
 
             <div className="mt-8 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-card sm:p-6">

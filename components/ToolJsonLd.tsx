@@ -2,6 +2,7 @@ import JsonLd from "./JsonLd";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getTool } from "@/data/tools";
 import { toolUrl } from "@/lib/paths";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 import type { Locale } from "@/i18n/routing";
 
 export default async function ToolJsonLd({ slug }: { slug: string }) {
@@ -18,9 +19,9 @@ export default async function ToolJsonLd({ slug }: { slug: string }) {
       data={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: t("name"),
+        name: applyFiscalTokens(t("name"), locale),
         url,
-        description: t("desc"),
+        description: applyFiscalTokens(t("desc"), locale),
         applicationCategory: "UtilityApplication",
         operatingSystem: "Web",
         inLanguage: locale,

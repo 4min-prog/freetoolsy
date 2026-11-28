@@ -1,55 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { showToast } from "@/lib/toast";
-
-type FilingStatus = "single" | "joint" | "head";
-
-type Bracket = { threshold: number; rate: number };
-
-// IRS Rev. Proc. 2025-32 — tax year 2026
-const BRACKETS: Record<FilingStatus, Bracket[]> = {
-  single: [
-    { threshold: 0, rate: 0.1 },
-    { threshold: 12400, rate: 0.12 },
-    { threshold: 50400, rate: 0.22 },
-    { threshold: 105700, rate: 0.24 },
-    { threshold: 201775, rate: 0.32 },
-    { threshold: 256225, rate: 0.35 },
-    { threshold: 640600, rate: 0.37 },
-  ],
-  joint: [
-    { threshold: 0, rate: 0.1 },
-    { threshold: 24800, rate: 0.12 },
-    { threshold: 100800, rate: 0.22 },
-    { threshold: 211400, rate: 0.24 },
-    { threshold: 403550, rate: 0.32 },
-    { threshold: 512450, rate: 0.35 },
-    { threshold: 768700, rate: 0.37 },
-  ],
-  head: [
-    { threshold: 0, rate: 0.1 },
-    { threshold: 17700, rate: 0.12 },
-    { threshold: 67450, rate: 0.22 },
-    { threshold: 105700, rate: 0.24 },
-    { threshold: 201750, rate: 0.32 },
-    { threshold: 256200, rate: 0.35 },
-    { threshold: 640600, rate: 0.37 },
-  ],
-};
-
-const STANDARD_DEDUCTION: Record<FilingStatus, number> = {
-  single: 16100,
-  joint: 32200,
-  head: 24150,
-};
+import {
+  US_TAX,
+  type FilingStatus,
+  type TaxBracket,
+} from "@/data/fiscal";
 
 function money(value: number): string {
   return "$" + value.toLocaleString("en-US", { maximumFractionDigits: 0 });
 }
 
-function taxableIsInBracket(taxable: number, index: number, brackets: Bracket[]): boolean {
+function taxableIsInBracket(taxable: number, index: number, brackets: TaxBracket[]): boolean {
   const low = brackets[index].threshold;
   const high = index < brackets.length - 1 ? brackets[index + 1].threshold : Infinity;
   return taxable >= low && taxable < high;
@@ -60,7 +24,23 @@ export default function IncomeTaxCalculator() {
   const [status, setStatus] = useState<FilingStatus>("single");
   const [applyDeduction, setApplyDeduction] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [taxData, setTaxData] = useState(US_TAX);
   const t = useTranslations("comp.incomeTaxCalculator");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/fiscal")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (active && data?.usTax?.brackets) setTaxData(data.usTax);
+      })
+      .catch(() => {
+        // Keep the bundled configuration as fallback.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const statusLabel =
     status === "single" ? t("statusSingle") : status === "joint" ? t("statusJoint") : t("statusHead");
@@ -83,11 +63,14 @@ export default function IncomeTaxCalculator() {
     setCopied(false);
   }
 
+  const deduction = taxData.standardDeduction[status];
+
   const result = useMemo(() => {
     const gross = Number(income.replace(/,/g, ""));
     if (!Number.isFinite(gross) || gross < 0) return null;
-    const brackets = BRACKETS[status];
-    const taxable = Math.max(gross - (applyDeduction ? STANDARD_DEDUCTION[status] : 0), 0);
+    const brackets = taxData.brackets[status];
+    if (!brackets?.length) return null;
+    const taxable = Math.max(gross - (applyDeduction ? deduction : 0), 0);
     let tax = 0;
     let marginalRate = brackets[0].rate;
     for (let i = brackets.length - 1; i >= 0; i--) {
@@ -106,7 +89,7 @@ export default function IncomeTaxCalculator() {
     if (taxable > last) tax += (taxable - last) * brackets[brackets.length - 1].rate;
     const effective = taxable > 0 ? tax / taxable : 0;
     return { gross, taxable, tax, effective, marginalRate, brackets };
-  }, [income, applyDeduction, status]);
+  }, [income, applyDeduction, status, deduction, taxData]);
 
   return (
     <div>
@@ -144,7 +127,7 @@ export default function IncomeTaxCalculator() {
             onChange={(event) => setApplyDeduction(event.target.checked)}
             className="h-4 w-4 accent-accent"
           />
-          {t("standardDeduction", { amount: money(STANDARD_DEDUCTION[status]) })}
+          {t("standardDeduction", { year: taxData.year, amount: money(deduction) })}
         </label>
       </div>
 
@@ -174,7 +157,7 @@ export default function IncomeTaxCalculator() {
           </div>
 
           <h3 className="mt-8 text-sm font-semibold text-text">
-            {t("bracketTableTitle", { status: statusLabel })}
+            {t("bracketTableTitle", { year: taxData.year, status: statusLabel })}
           </h3>
           <div className="mt-3 overflow-hidden rounded-lg border border-border">
             <table className="w-full text-left text-sm">
@@ -238,7 +221,9 @@ export default function IncomeTaxCalculator() {
         </button>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-muted">{t("tip")}</p>
+      <p className="mt-4 text-xs leading-relaxed text-muted">
+        {t("tip", { year: taxData.year })}
+      </p>
     </div>
   );
 }

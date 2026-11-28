@@ -228,7 +228,7 @@ export default async function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>{t("rights")}</p>
+          <p>{t("rights", { year: new Date().getFullYear() })}</p>
           <nav
             aria-label={t("navLabel")}
             className="flex flex-wrap gap-x-5 gap-y-2"

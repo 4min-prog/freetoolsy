@@ -3,20 +3,6 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
-const TLD_SET = new Set(
-  [
-    "com", "net", "org", "edu", "gov", "int", "mil",
-    "io", "co", "dev", "app", "info", "biz", "tv", "me", "site", "online",
-    "us", "uk", "tr", "de", "fr", "it", "es", "nl", "be", "at", "ch", "pt", "pl", "cz",
-    "dk", "fi", "no", "se", "ie", "gr", "ro", "bg", "hu", "sk", "si", "hr", "rs",
-    "ua", "ru", "by", "kz", "az", "ge", "am", "md", "lt", "lv", "ee",
-    "br", "ar", "mx", "cl", "co", "pe", "uy", "ec", "ve",
-    "cn", "jp", "kr", "in", "id", "ph", "th", "vn", "my", "sg", "hk", "tw", "au", "nz",
-    "za", "eg", "ma", "ng", "ke",
-    "email", "shop", "store", "blog", "xyz", "top", "club", "world", "live", "cloud",
-  ].map((tld) => tld.toLowerCase())
-);
-
 const ROLE_WORDS = [
   "info", "admin", "support", "sales", "contact", "hello", "office", "service", "mail", "webmaster", "no-reply", "noreply",
 ];
@@ -30,7 +16,7 @@ function validate(email: string): { valid: boolean; tld: string | null; role: bo
   const [, domain] = match;
   const tldMatch = /\.([a-z]{2,24})$/.exec(domain);
   const tld = tldMatch?.[1] ?? null;
-  if (!tld || !TLD_SET.has(tld)) return { valid: false, tld, role: false };
+  if (!tld) return { valid: false, tld, role: false };
   const local = value.split("@")[0];
   const role = ROLE_WORDS.some((word) => local.startsWith(word));
   return { valid: true, tld, role };

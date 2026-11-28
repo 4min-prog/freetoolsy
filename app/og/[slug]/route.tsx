@@ -5,6 +5,7 @@ import { categories, getTool, tools } from "@/data/tools";
 import { categoryTheme } from "@/components/categoryTheme";
 import { LogoBars } from "../_logo";
 import { siteUrl } from "@/lib/paths";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 import ogMessages from "@/data/og-messages.json";
 
 const CATEGORY_ICON_PATHS: Record<string, string[]> = {
@@ -311,7 +312,7 @@ export async function GET(
     hex = categoryTheme(tool.category).hex;
     name = msgs.ToolMeta?.[slug]?.name ?? tool.name;
     label = msgs.Categories?.[tool.category] ?? tool.category;
-    desc = msgs.ToolMeta?.[slug]?.pageDesc ?? "";
+    desc = applyFiscalTokens(msgs.ToolMeta?.[slug]?.pageDesc ?? "", locale);
     icon = categoryIconMark(tool.category, hex);
     watermark = categoryIconMark(tool.category, hex, 400);
   } else if (categories.some((category) => category.id === slug)) {

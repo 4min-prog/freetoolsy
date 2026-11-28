@@ -6,6 +6,7 @@ import ToolIcon from "@/components/ToolIcon";
 import { categoryTheme } from "@/components/categoryTheme";
 import { isToolNew, type Tool } from "@/data/tools";
 import { toolPath } from "@/lib/paths";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 import type { Locale } from "@/i18n/routing";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
@@ -58,7 +59,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
       </span>
 
       <p className="relative z-10 mt-3 hidden flex-1 text-sm leading-relaxed text-muted sm:block">
-        {t("desc")}
+        {applyFiscalTokens(t("desc"), locale)}
       </p>
     </Link>
   );

@@ -37,40 +37,6 @@ const CURRENCIES = [
   "NZD",
 ];
 
-const RATES_TO_USD: Record<string, number> = {
-  USD: 1,
-  EUR: 0.88,
-  TRY: 48.9,
-  GBP: 0.76,
-  JPY: 158.7,
-  CNY: 6.72,
-  AUD: 1.43,
-  CAD: 1.41,
-  CHF: 0.83,
-  RUB: 84.5,
-  AED: 3.67,
-  SAR: 3.75,
-  KWD: 0.31,
-  QAR: 3.64,
-  IRR: 42100,
-  KRW: 1390,
-  SGD: 1.3,
-  NOK: 10.6,
-  SEK: 10.3,
-  DKK: 6.55,
-  PLN: 3.9,
-  CZK: 22.5,
-  HUF: 355,
-  RON: 4.35,
-  ILS: 3.55,
-  ZAR: 13.8,
-  BRL: 4.95,
-  MXN: 17.4,
-  INR: 83.1,
-  PKR: 278,
-  NZD: 1.55,
-};
-
 function cleanNumber(value: string): number {
   const n = value.trim().replace(",", ".");
   return Number(n);
@@ -90,21 +56,30 @@ export default function CurrencyConverter() {
 
   useEffect(() => {
     fetch("/api/rates")
-      .then((response) => response.json())
+      .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        setRates(data?.rates ?? null);
-        setUpdatedAt(data?.updatedAt ?? null);
-        setLiveOk(!!data?.live);
+        if (data?.live === true && data?.rates && typeof data.rates === "object") {
+          setRates(data.rates);
+          setUpdatedAt(data.updatedAt ?? null);
+          setLiveOk(true);
+        } else {
+          setRates(null);
+          setUpdatedAt(null);
+          setLiveOk(false);
+        }
       })
       .catch(() => {
+        setRates(null);
+        setUpdatedAt(null);
         setLiveOk(false);
       })
       .finally(() => setRatesReady(true));
   }, []);
 
   const defaultRate = useMemo(() => {
-    const f = rates?.[from] ?? RATES_TO_USD[from] ?? 1;
-    const d = rates?.[to] ?? RATES_TO_USD[to] ?? 1;
+    if (!rates) return 0;
+    const f = rates[from];
+    const d = rates[to];
     if (!f || !d) return 0;
     return d / f;
   }, [from, to, rates]);
@@ -215,7 +190,7 @@ export default function CurrencyConverter() {
             htmlFor="cur-rate"
             className="block text-sm font-medium text-text"
           >
-            {t("rateLabel")}
+            {t("rateLabel", { from, to })}
           </label>
           <input
             id="cur-rate"
@@ -223,7 +198,7 @@ export default function CurrencyConverter() {
             inputMode="decimal"
             value={rateOverride}
             onChange={(event) => setRateOverride(event.target.value)}
-            placeholder={String(defaultRate)}
+            placeholder={liveOk && defaultRate > 0 ? String(defaultRate) : ""}
             className="mt-2 w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           />
         </div>

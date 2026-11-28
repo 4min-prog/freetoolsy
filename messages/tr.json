@@ -92,7 +92,7 @@
       "linkly": "LinklyHub",
     "tools": "Araçlar",
     "viewAll": "Tümünü gör",
-    "rights": "© 2026 FreetoolsY."
+    "rights": "© {year} FreetoolsY."
   },
   "PartnerBar": {
     "texts": [
@@ -1044,11 +1044,11 @@
     },
     "income-tax-calculator": {
       "name": "Gelir Vergisi Hesaplayıcı",
-      "desc": "2026 ABD federal gelir vergisini güncel IRS dilimleri, standart kesinti ve beyan durumuna göre tahmin eder.",
-      "title": "Gelir Vergisi Hesaplayıcı 2026 - Federal Vergi Tahmini",
-      "seoTitle": "2026 Gelir Vergisi Hesaplayıcı | Federal Vergi Tahmini",
-      "pageDesc": "2026 ABD federal gelir verginizi güncel IRS dilimleri ve standart kesintiyle tahmin edin. Tek kişi, evli ortak beyan veya aile reisi seçin. Vergiye tabi gelir, ödenecek vergi, etkin ve marjinal oranı görün. Ücretsiz.",
-      "intro": "Gelirinizi ve beyan durumunuzu girin; tahmini 2026 federal verginizi, etkin oranınızı ve diliminizi görün."
+      "desc": "[[usYear]] ABD federal gelir vergisini güncel IRS dilimleri, standart kesinti ve beyan durumuna göre tahmin eder.",
+      "title": "Gelir Vergisi Hesaplayıcı [[usYear]] - Federal Vergi Tahmini",
+      "seoTitle": "[[usYear]] Gelir Vergisi Hesaplayıcı | Federal Vergi Tahmini",
+      "pageDesc": "[[usYear]] ABD federal gelir verginizi güncel IRS dilimleri ve standart kesintiyle tahmin edin. Tek kişi, evli ortak beyan veya aile reisi seçin. Vergiye tabi gelir, ödenecek vergi, etkin ve marjinal oranı görün. Ücretsiz.",
+      "intro": "Gelirinizi ve beyan durumunuzu girin; tahmini [[usYear]] federal verginizi, etkin oranınızı ve diliminizi görün."
     },
     "inflation-calculator": {
       "name": "Enflasyon Hesaplayıcı",
@@ -1814,7 +1814,7 @@
     "vat-calculator": [
       {
         "h": "KDV Hesaplayıcı Nedir?",
-        "p": "KDV Hesaplayıcı, bir tutar üzerindeki katma değer vergisini ve vergi dahil toplam fiyatı hesaplar. Ürün veya hizmet fiyatını girin, oran seçin ve sonucu görün. Desteklenen oranlar %1, %8, %10, %18 ve %20'dir; tutarınızın zaten vergi içerip içermediğini işaretleyebilirsiniz."
+        "p": "KDV Hesaplayıcı, bir tutar üzerindeki katma değer vergisini ve vergi dahil toplam fiyatı hesaplar. Ürün veya hizmet fiyatını girin, oran seçin ve sonucu görün. Desteklenen oranlar [[vatRates]]'tir; tutarınızın zaten vergi içerip içermediğini işaretleyebilirsiniz."
       },
       {
         "h": "KDV dahil ve hariç",
@@ -1823,9 +1823,9 @@
       {
         "h": "Hangi oranlar kullanılır?",
         "list": [
-          "%1: Temel gıdalar ve ekmek gibi indirimli oranlı ürünler.",
-          "%8 ve %10: Birçok hizmet, kitap ve gıda için ara oranlar.",
-          "%18 ve %20: Çoğu mal ve hizmet için standart oranlar."
+          "İndirimli oran: Temel gıdalar ve ekmek gibi ürünler.",
+          "Ara oranlar: Birçok hizmet, kitap ve gıda.",
+          "Standart oranlar: Çoğu mal ve hizmet."
         ]
       },
       {
@@ -3532,26 +3532,26 @@
     "currency-converter": [
       {
         "h": "Döviz Çevirici nedir?",
-        "p": "Döviz Çevirici, bir tutarı dilediğiniz para biriminden diğerine, ayarlayabildiğiniz referans kurlar üzerinden çevirir. Seyahat bütçeleri, yurtdışı alışverişleri, serbest çalışan faturaları ve yabancı para cinsinden tutarları kontrol etmek için idealdir."
+        "p": "Döviz Çevirici, bir tutarı dilediğiniz para biriminden diğerine güncel kurlarla çevirir. Seyahat bütçeleri, yurtdışı alışverişleri, serbest çalışan faturaları ve yabancı para cinsinden tutarları kontrol etmek için idealdir."
       },
       {
         "h": "Kurlar nereden gelir?",
-        "p": "Araç, sabit referans kurlarla yüklenir; bildiğiniz güncel kuru elle değiştirerek değeri güncelleyebilirsiniz. Piyasalar her an değiştiği için kesin tutar önemliyken rakamları o günkü spot kurla teyit edin."
+        "p": "Canlı kurlar open.er-api.com döviz API'sinden alınır ve bir saat önbelleğe kaydedilir. Daha güncel bir kurunuz varsa alanı elle düzenleyebilirsiniz. Piyasalar sürekli değiştiği için kesin tutar önemliyken bankanızın spot kuruyla teyit edin."
       },
       {
         "h": "Bir tutarı çevirme",
         "list": [
           "Kaynak ve hedef para birimini seçin.",
-          "Tutarı girin; kendi kurunuz farklıysa referans kurunu güncelleyin.",
+          "Tutarı girin; daha güncel bir kurunuz varsa kur alanını düzenleyin.",
           "Sonucu ve ters kuru tek bakışta görün."
         ]
       },
       {
         "h": "FAQ",
         "list": [
-          "Kuru güncelleyebilir miyim? Evet — çevirmeden önce temel kur alanını düzenleyin.",
-          "İnternet gerekiyor mu? Hayır, her şey tarayıcınızda çalışır.",
-          "Kur canlı mı? Başlangıç değerleri referans kurlardır; güncel piyasa değeri için elle güncelleyin."
+          "Kuru güncelleyebilir miyim? Evet — çevirmeden önce kur alanını düzenleyin.",
+          "İnternet gerekiyor mu? Canlı kurlar için evet; API'ye ulaşılamazsa kuru elle girebilirsiniz.",
+          "Kurlar ne kadar güncel? API saatlik yenilenir. Canlı veri varsa sayfa tam güncelleme saatini gösterir."
         ]
       }
     ],
@@ -4561,11 +4561,11 @@
     "income-tax-calculator": [
       {
         "h": "Bu hesaplayıcı neyi tahmin eder?",
-        "p": "Yıllık gelirinize göre 2026 ABD federal gelir vergisini güncel IRS marjinal dilimleriyle tahmin eder. Tek kişi, evli ortak beyan veya aile reisi seçin; vergiye tabi gelir, ödenecek vergi, etkin oran ve marjinal dilimi görün."
+        "p": "Yıllık gelirinize göre [[usYear]] ABD federal gelir vergisini güncel IRS marjinal dilimleriyle tahmin eder. Tek kişi, evli ortak beyan veya aile reisi seçin; vergiye tabi gelir, ödenecek vergi, etkin oran ve marjinal dilimi görün."
       },
       {
         "h": "Standart kesinti nedir?",
-        "p": "Vergi öncesi brüt gelirden düşülen sabit bir tutardır. 2026 IRS standart kesintisi tek kişi için 16.100$, evli ortak beyan için 32.200$ ve aile reisi için 24.150$'dır. Kutunun işaretini kaldırarak kesintisiz tahmin yapabilirsiniz."
+        "p": "Vergi öncesi brüt gelirden düşülen sabit bir tutardır. [[usYear]] IRS standart kesintisi tek kişi için [[singleDeduction]], evli ortak beyan için [[jointDeduction]] ve aile reisi için [[headDeduction]]'dır. Kutunun işaretini kaldırarak kesintisiz tahmin yapabilirsiniz."
       },
       {
         "h": "Marjinal ve etkin oran arasındaki fark nedir?",
@@ -4587,7 +4587,7 @@
       },
       {
         "h": "Hangi veri kullanılıyor?",
-        "p": "1970'ten bugüne ABD TÜFE-U yıllık ortalamaları. Gerçek fiyat geçmişine dayandığından sonuçlar yayınlanmış enflasyon rakamlarıyla uyumludur."
+        "p": "ABD Çalışma Bakanlığı'nın (BLS) TÜFE-U yıllık ortalamaları, yayınlanan en son yıla kadar düzenli olarak güncellenir. Gerçek fiyat geçmişine dayandığından sonuçlar resmî enflasyon rakamlarıyla uyumludur."
       },
       {
         "h": "Sonuç neden nominal değerden farklı?",
@@ -4941,7 +4941,7 @@
     "email-validator": [
       {
         "h": "Bu doğrulayıcı neyi kontrol eder?",
-        "p": "Formatı (ad@alanadi.tld), üst düzey alan adının gerçek ve yaygın olup olmadığını ve yerel kısmın info@, admin@ gibi rol bazlı olup olmadığını denetler."
+        "p": "Formatı (ad@alanadi.tld), üst düzey alan adının sözdiziminin geçerli olup olmadığını ve yerel kısmın info@, admin@ gibi rol bazlı olup olmadığını denetler. Kayıtlı alan adlarının bir listesini tutmaz."
       },
       {
         "h": "Bir e-postanın var olduğunu kanıtlayabilir mi?",
@@ -5535,7 +5535,7 @@
       "title": "Gizlilik Politikası",
       "desc": "FreetoolsY gizlilik politikası: hangi verilerin toplandığı, çerezler, üçüncü taraf reklamlar ve haklarınız.",
       "h1": "Gizlilik Politikası",
-      "updated": "Son güncelleme: 22 Eylül 2026",
+      "updated": "Son güncelleme: {date}",
       "sections": [
         {
           "h": "1. Genel Bilgiler",
@@ -6774,14 +6774,14 @@
       "amountPlaceholder": "Bir tutar girin",
       "fromLabel": "Başlangıç",
       "toLabel": "Hedef",
-      "rateLabel": "Kur (1 USD)",
+      "rateLabel": "Kur ({from} → {to})",
       "swap": "Takas",
       "result": "{from} eşittir",
       "reverse": "{to}",
       "emptyState": "Dönüşüm sonucunu görmek için bir tutar girin.",
-      "note": "Canlı kurlar open.er-api.com’dan gelir, her gün güncellenir. Dilerseniz kendi kurunuzu da girebilirsiniz.",
+      "note": "Canlı kurlar open.er-api.com’dan gelir, saatlik yenilenir. Dilerseniz kendi kurunuzu da girebilirsiniz.",
       "liveStatus": "Canlı kurlar · son güncelleme {time}",
-      "fallbackStatus": "Canlı kurlar alınamadı — referans kurlar kullanılıyor."
+      "fallbackStatus": "Canlı kurlar alınamadı — dönüşüm için kuru elle girin."
     },
     "compoundInterest": {
       "finalAmount": "Final bakiye",
@@ -6813,7 +6813,7 @@
     "salaryCalculator": {
       "grossLabel": "Brüt maaş",
       "grossPlaceholder": "ör. 75000",
-      "note": "2026 Türkiye oranlarıyla net maaşı tahmin eder: %14 SGK, %1 işsizlik sigortası ve artan oranlı gelir vergisi dilimleri. Muhasebeciniz küçük farklar uygulayabilir.",
+      "note": "{year} Türkiye oranlarıyla net maaşı tahmin eder: %14 SGK, %1 işsizlik sigortası ve artan oranlı gelir vergisi dilimleri. Muhasebeciniz küçük farklar uygulayabilir.",
       "emptyState": "Net tutarı görmek için brüt maaşınızı girin.",
       "netMonthly": "Net aylık",
       "monthlyTax": "Aylık gelir vergisi",
@@ -7381,16 +7381,16 @@
       "statusSingle": "Tek kişi",
       "statusJoint": "Evli, birlikte beyan",
       "statusHead": "Aile reisi",
-      "standardDeduction": "2026 standart kesintisini uygula ({amount})",
+      "standardDeduction": "{year} standart kesintisini uygula ({amount})",
       "taxableIncome": "Vergiye tabi gelir",
       "federalTax": "Tahmini federal vergi",
       "effectiveRate": "Etkin oran",
       "marginalRate": "Marjinal oran",
-      "bracketTableTitle": "2026 vergi dilimleri ({status})",
+      "bracketTableTitle": "{year} vergi dilimleri ({status})",
       "rateCol": "Oran",
       "incomeRangeCol": "Gelir aralığı",
       "invalid": "Tahmin için geçerli bir yıllık gelir girin.",
-      "tip": "Tahmin 2026 IRS dilimlerini ve standart kesintiyi kullanır. Eyalet vergisi, FICA ve krediler dahil değildir. Rakamlar IRS Rev. Proc. 2025-32 kaynaklıdır."
+      "tip": "Tahmin {year} IRS dilimlerini ve standart kesintiyi kullanır. Eyalet vergisi, FICA ve krediler dahil değildir. Rakamlar IRS yıllık enflasyon düzeltmelerinden alınır."
     },
     "inflationCalculator": {
       "copy": "Kopyala",
@@ -7402,7 +7402,9 @@
       "adjustedValue": "Eşdeğer değer",
       "cpiChange": "TÜFE değişimi",
       "invalid": "Geçerli bir tutar girin ve tablodan iki yıl seçin.",
-      "tip": "Değerler 1970'ten bugüne ABD TÜFE-U yıllık ortalamalarını kullanır. Sonuç, bitiş yılındaki aynı satın alma gücünü gösterir."
+      "liveData": "canlı TÜFE verisi",
+      "cachedData": "önbellek TÜFE verisi",
+      "tip": "Değerler {year} yılına kadar ABD TÜFE-U yıllık ortalamalarını kullanır ({source}). Sonuç, bitiş yılındaki aynı satın alma gücünü gösterir."
     },
     "typingSpeedTest": {
       "en": "EN",

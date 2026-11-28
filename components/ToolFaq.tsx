@@ -1,6 +1,7 @@
-import { getMessages, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { getTool } from "@/data/tools";
 import { toolFaqItems, type ToolContentBlock } from "@/lib/faq";
+import { applyFiscalTokens } from "@/lib/fiscalContent";
 
 export default async function ToolFaq({ slug }: { slug: string }) {
   const tool = getTool(slug);
@@ -8,6 +9,7 @@ export default async function ToolFaq({ slug }: { slug: string }) {
 
   const t = await getTranslations(`ToolMeta.${slug}`);
   const tf = await getTranslations("Faq");
+  const locale = await getLocale();
   const messages = await getMessages();
   const name = t("name");
   const contents = (messages.ToolContent ?? {}) as unknown as Record<
@@ -18,7 +20,10 @@ export default async function ToolFaq({ slug }: { slug: string }) {
     { q: tf("whatIs", { name }), a: t("desc") },
     { q: tf("howTo", { name }), a: tf("howToAnswer") },
     { q: tf("isFree", { name }), a: tf("isFreeAnswer", { name }) },
-  ]);
+  ]).map((item) => ({
+    q: applyFiscalTokens(item.q, locale),
+    a: applyFiscalTokens(item.a, locale),
+  }));
 
   return (
     <section className="mt-12 rounded-xl border border-border bg-surface p-6 shadow-card">

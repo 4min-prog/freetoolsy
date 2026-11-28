@@ -1,36 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { showToast } from "@/lib/toast";
-
-const CPI: Record<number, number> = {
-  1970: 38.8, 1971: 40.5, 1972: 41.8, 1973: 44.4, 1974: 49.3, 1975: 53.8,
-  1976: 56.9, 1977: 60.6, 1978: 65.2, 1979: 72.6, 1980: 82.4, 1981: 90.9,
-  1982: 96.5, 1983: 99.6, 1984: 103.9, 1985: 107.6, 1986: 109.6, 1987: 113.6,
-  1988: 118.3, 1989: 124.0, 1990: 130.7, 1991: 136.2, 1992: 140.3, 1993: 144.5,
-  1994: 148.2, 1995: 152.4, 1996: 156.9, 1997: 160.5, 1998: 163.0, 1999: 166.6,
-  2000: 172.2, 2001: 177.1, 2002: 179.9, 2003: 184.0, 2004: 188.9, 2005: 195.3,
-  2006: 201.6, 2007: 207.3, 2008: 215.3, 2009: 214.5, 2010: 218.1, 2011: 224.9,
-  2012: 229.6, 2013: 233.0, 2014: 236.7, 2015: 237.0, 2016: 240.0, 2017: 245.1,
-  2018: 251.1, 2019: 255.7, 2020: 258.8, 2021: 271.0, 2022: 292.7, 2023: 304.7,
-  2024: 313.3, 2025: 322.0,
-};
-
-const YEARS = Object.keys(CPI)
-  .map(Number)
-  .sort((a, b) => a - b);
+import { CPI_BASELINE } from "@/data/fiscal";
 
 function money(value: number): string {
   return "$" + value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 
+const BASE_YEARS = Object.keys(CPI_BASELINE).map(Number).sort((a, b) => a - b);
+const BASE_START = String(BASE_YEARS[0]);
+const BASE_END = String(BASE_YEARS[BASE_YEARS.length - 1]);
+
 export default function InflationCalculator() {
+  const [cpi, setCpi] = useState<Record<number, number>>(CPI_BASELINE);
+  const [live, setLive] = useState(false);
   const [amount, setAmount] = useState("1000");
-  const [startYear, setStartYear] = useState("2010");
-  const [endYear, setEndYear] = useState("2025");
+  const [startYear, setStartYear] = useState(BASE_START);
+  const [endYear, setEndYear] = useState(BASE_END);
   const [copied, setCopied] = useState(false);
   const t = useTranslations("comp.inflationCalculator");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/cpi")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!active || !data?.cpi) return;
+        setCpi(data.cpi);
+        setLive(!!data.live);
+        const years = Object.keys(data.cpi).map(Number).sort((a, b) => a - b);
+        const latest = String(years[years.length - 1]);
+        setEndYear((current) => (current === BASE_END ? latest : current));
+      })
+      .catch(() => {
+        // Keep the bundled baseline as fallback.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const years = useMemo(() => Object.keys(cpi).map(Number).sort((a, b) => a - b), [cpi]);
 
   async function copy(value: string) {
     try {
@@ -44,9 +56,10 @@ export default function InflationCalculator() {
   }
 
   function clear() {
+    const latest = String(years[years.length - 1]);
     setAmount("");
-    setStartYear("2010");
-    setEndYear("2025");
+    setStartYear(BASE_START);
+    setEndYear(latest);
     setCopied(false);
   }
 
@@ -54,8 +67,8 @@ export default function InflationCalculator() {
     const parsedAmount = Number(amount.replace(",", ""));
     const start = Number(startYear);
     const end = Number(endYear);
-    const startCpi = CPI[start];
-    const endCpi = CPI[end];
+    const startCpi = cpi[start];
+    const endCpi = cpi[end];
     if (
       !Number.isFinite(parsedAmount) ||
       parsedAmount < 0 ||
@@ -69,7 +82,9 @@ export default function InflationCalculator() {
       endCpi,
       adjusted: (parsedAmount * endCpi) / startCpi,
     };
-  }, [amount, startYear, endYear]);
+  }, [amount, startYear, endYear, cpi]);
+
+  const latestYear = years[years.length - 1];
 
   return (
     <div>
@@ -97,7 +112,7 @@ export default function InflationCalculator() {
             onChange={(event) => setStartYear(event.target.value)}
             className="mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           >
-            {YEARS.map((year) => (
+            {years.map((year) => (
               <option key={year} value={year}>
                 {year}
               </option>
@@ -114,7 +129,7 @@ export default function InflationCalculator() {
             onChange={(event) => setEndYear(event.target.value)}
             className="mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
           >
-            {YEARS.map((year) => (
+            {years.map((year) => (
               <option key={year} value={year}>
                 {year}
               </option>
@@ -152,14 +167,16 @@ export default function InflationCalculator() {
         <button
           type="button"
           onClick={clear}
-          disabled={amount === "" && startYear === "2010" && endYear === "2025"}
+          disabled={amount === "" && startYear === BASE_START && endYear === String(latestYear)}
           className="rounded-lg border border-border bg-surface px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:border-strong hover:text-text disabled:opacity-50"
         >
           {t("clear")}
         </button>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-muted">{t("tip")}</p>
+      <p className="mt-4 text-xs leading-relaxed text-muted">
+        {t("tip", { year: latestYear, source: live ? t("liveData") : t("cachedData") })}
+      </p>
     </div>
   );
 }
