@@ -6,8 +6,8 @@ export function toolPath(_locale: Locale, slug: string) {
   return `/tools/${slug}`;
 }
 
-export function categoryPath(locale: Locale, id: string) {
-  return locale === "tr" ? `/kategoriler/${id}` : `/categories/${id}`;
+export function categoryPath(_locale: Locale, id: string) {
+  return `/categories/${id}`;
 }
 
 export function guidePath(slug: string) {
@@ -31,9 +31,7 @@ export function toolUrl(locale: Locale, slug: string) {
 }
 
 export function categoryUrl(locale: Locale, id: string) {
-  return locale === "tr"
-    ? `${siteUrl}/tr/kategoriler/${id}`
-    : `${siteUrl}/categories/${id}`;
+  return localizedUrl(locale, categoryPath(locale, id));
 }
 
 export function localizedUrl(locale: Locale, path: string) {

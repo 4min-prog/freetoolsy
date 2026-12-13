@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { categories } from "@/data/tools";
-import { categoryPath } from "@/lib/paths";
+import { categoryPath, localizedUrl } from "@/lib/paths";
 import type { Locale } from "@/i18n/routing";
 
 export const dynamicParams = false;
@@ -22,5 +22,6 @@ export default function LegacyCategoryRedirect({
 }: {
   params: { locale: string; id: string };
 }) {
-  permanentRedirect(categoryPath(params.locale as Locale, params.id));
+  const locale = params.locale as Locale;
+  permanentRedirect(localizedUrl(locale, categoryPath(locale, params.id)));
 }

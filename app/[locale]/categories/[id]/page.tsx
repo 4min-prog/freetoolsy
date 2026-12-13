@@ -60,6 +60,7 @@ export async function generateMetadata({
       languages: {
         en: categoryUrl("en", category.id),
         tr: categoryUrl("tr", category.id),
+        "x-default": categoryUrl("en", category.id),
       },
     },
     openGraph: {
